@@ -27,8 +27,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const DATA = join(ROOT, "data");
 const TOKENS = join(DATA, "withings_tokens.json");
 const LEDGER = join(DATA, "ledger.json");
-const STATUS = join(DATA, "status.json");    // read by garmin-dashboard for its warning banner
-const BP_FILE = join(DATA, "blood_pressure.json"); // read by garmin-dashboard for its chart
+const STATUS = join(DATA, "status.json");    // read by health-dashboard for its warning banner
+const BP_FILE = join(DATA, "blood_pressure.json"); // read by health-dashboard for its chart
 
 const WITHINGS_API = "https://wbsapi.withings.net";
 const AUTHORIZE_URL = "https://account.withings.com/oauth2_user/authorize2";
@@ -229,7 +229,7 @@ async function upload(client, fit) {
 }
 
 // ---------- blood pressure for the dashboard ----------
-// Garmin's read-only Personal API has no blood pressure, so garmin-dashboard reads
+// Garmin's read-only Personal API has no blood pressure, so health-dashboard reads
 // it from here: every Withings reading, as [unix seconds, systolic, diastolic, pulse].
 // The first run fetches the full history; later runs merge in what plan() fetched.
 async function saveBloodPressure(readings) {

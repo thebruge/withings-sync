@@ -2,8 +2,8 @@
 
 Sends Withings weight (with body composition) and blood pressure to Garmin
 Connect, adding only what Garmin doesn't already have. It runs on the
-[garmin-dashboard](https://github.com/thebruge/garmin-dashboard) server (CT 208,
-`/opt/withings-sync`), deployed by garmin-dashboard's `server/deploy.sh`.
+[health-dashboard](https://github.com/thebruge/health-dashboard) server (CT 208,
+`/opt/withings-sync`), deployed by health-dashboard's `server/deploy.sh`.
 `README.md` covers the commands, setup and files; read it before changing
 behaviour.
 
@@ -27,9 +27,9 @@ behaviour.
   same format as the Withings Sync Raycast extension
   ([withings-raycast](https://github.com/thebruge/withings-raycast)). Withings
   reports body water in kg, which is converted to %.
-- garmin-dashboard reads `data/status.json` (for its warnings) and
+- health-dashboard reads `data/status.json` (for its warnings) and
   `data/blood_pressure.json` (for its chart). Keep both formats compatible, or
-  change garmin-dashboard in the same release.
+  change health-dashboard in the same release.
 - There's no test suite. Check changes on a copy in `$TMPDIR` with a stubbed
   `fetch`, and use `preview` on CT 208 for anything touching Garmin. Ask before
   running `sync` or `login` there.
@@ -42,5 +42,5 @@ behaviour.
 - To release: move the Unreleased entries under `## [X.Y.Z] - YYYY-MM-DD`, set
   the same version in `package.json`, commit as `chore(release): vX.Y.Z`, and tag
   `vX.Y.Z`.
-- Changes reach CT 208 only through garmin-dashboard's `server/deploy.sh`, which
+- Changes reach CT 208 only through health-dashboard's `server/deploy.sh`, which
   deploys committed code. Ask before each push and deploy.
