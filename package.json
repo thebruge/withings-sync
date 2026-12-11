@@ -1,6 +1,6 @@
 {
   "name": "withings-sync",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Background sync of Withings weight and blood pressure to Garmin Connect, adding only what's missing",
   "scripts": {
